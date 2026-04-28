@@ -1,9 +1,10 @@
 from DecisionTree import *
 import matplotlib.pyplot as plt
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+import os
 
 # Chargement des données
-df = pd.read_csv('iris_extended.csv')
+df = pd.read_csv('../data/iris_extended.csv')
 
 #On prend 15% des données pour le test.
 #random_state=42 permet d’avoir toujours le même tirage.On fixe un random_state pour garantir la reproductibilité des résultats, afin d’avoir toujours le même découpage des données et pouvoir comparer les performances de manière fiable.
@@ -76,7 +77,8 @@ print(f"\nClasse la plus difficile : {plus_difficile} ({erreurs[plus_difficile]}
 disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=classes)
 disp.plot()
 plt.title("Matrice de confusion")
-plt.savefig("matrice_confusion.png")
+os.makedirs("../outputs", exist_ok=True)
+plt.savefig("../outputs/matrice_confusion.png")
 plt.show()
 
 #Pour l’item 2, on prédit toutes les instances du jeu de test, puis on compare les vraies classes aux classes prédites dans une matrice de confusion. Les lignes représentent les vraies classes et les colonnes les classes prédites. La classe la plus difficile est celle qui a le plus d’erreurs hors diagonale.

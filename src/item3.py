@@ -1,7 +1,7 @@
 from DecisionTree import *
 
 # Chargement des données
-df = pd.read_csv('iris_extended.csv')
+df = pd.read_csv('../data/iris_extended.csv')
 
 # Séparation train / validation / test
 df_test       = df.sample(frac=0.15, random_state=42)
@@ -42,3 +42,4 @@ if acc_train - acc_val > 5:
 else:
     print("\n=> Pas de sur-apprentissage significatif")
     print("   Le modele generalise bien sur de nouvelles donnees")
+#On compare les performances sur les données d’entraînement et de validation. Si le modèle est beaucoup plus performant sur l’entraînement, cela signifie qu’il a sur-appris et ne généralise pas bien.

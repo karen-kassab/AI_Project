@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
+import os
 import pandas as pd #manipule le dataset
 import numpy as np #mathemthique
 import matplotlib.pyplot as plt # graphique
@@ -294,7 +294,10 @@ def visualize_contributions(tree, instance, attributes, K=100, title=""):
     plt.xticks(rotation=45, ha='right')#Incline les noms d’attributs pour mieux les lire.
     plt.title(title)#Ajoute le titre.
     plt.tight_layout()#Évite que le texte soit coupé.
-    plt.savefig(f"{title.replace(' ', '_')}.png")#Sauvegarde l’image.
+    os.makedirs("../outputs", exist_ok=True)
+
+    filename = f"../outputs/{title.replace(' ', '_')}.png"
+    plt.savefig(filename)#Sauvegarde l’image.
     plt.show()#Affiche le graphique.
     print(f"Graphique sauvegarde : {title.replace(' ', '_')}.png") #Affiche le nom du fichier sauvegardé. 
     

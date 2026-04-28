@@ -1,7 +1,7 @@
 from DecisionTree import *
 
 # Chargement des données
-df = pd.read_csv('iris_extended.csv')
+df = pd.read_csv('../data/iris_extended.csv')
 df_test  = df.sample(frac=0.15, random_state=42)
 df_train = df.drop(df_test.index)
 target     = 'species'
