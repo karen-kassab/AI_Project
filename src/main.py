@@ -1,11 +1,5 @@
 from DecisionTree import *
 
-
-
-
-
-
-
 def main():
   df = pd.read_csv('../data/iris_extended.csv')
 
@@ -32,44 +26,9 @@ def main():
 
   pred_one = tree.predict_subset(instance, ['petal_length'])
   print("Avec petal_length seulement:", pred_one)
-
-  #print("\n--- Contributions des attributs ---")
-  #instance = df_test.sample(random_state=1)
-
-  #for attr in attributes:
-    #contrib = attribute_contribution(tree, instance, attr, attributes, K=100)
-    #print(f"{attr}: {round(contrib, 4)}")
-   #nouvelle vers contrib, classe = attribute_contribution(tree, instance, attr, attributes, K=100)
-  #print(f"{attr}: {round(contrib, 4)} (classe: {classe})")
-  #print("\n--- Verification additivite ---")
-  #instance = df_test.sample(random_state=1)
-  #K = 100
-
-  #pred_all  = tree.predict_subset(instance, attributes)
-  #pred_none = tree.predict_subset(instance, [])
-
-  #classe = max(pred_all, key=pred_all.get)
-  #diff_reference = pred_all[classe] - pred_none.get(classe, 0)
-
-  #somme_contributions = sum(
-   # attribute_contribution(tree, instance, attr, attributes, K)
-    #for attr in attributes
-#)
-
- # print(f"Classe predite : {classe}")
- # print(f"Difference reference (tous - aucun) : {round(diff_reference, 4)}")
-#  print(f"Somme des contributions                : {round(somme_contributions, 4)}")
- # print(f"Ecart                                  : {round(abs(diff_reference - somme_contributions), 4)}")  
-
-  #print("\n--- Verification additivite selon K ---")
-  #for K in [10, 50, 100, 500, 1000]:
-    #somme = sum(
-     #   attribute_contribution(tree, instance, attr, attributes, K)
-    #    for attr in attributes
-   # )
-  #  ecart = abs(diff_reference - somme)
- #   print(f"K={K:5d} | Somme={round(somme,4):7} | #Ecart={round(ecart,4)}")
-
+  
+  
+  
   print("\n--- Contributions des attributs ---")
   instance = df_test.sample(random_state=1)
 
